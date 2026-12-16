@@ -8,7 +8,7 @@
     <meta name="author" content="314net">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#151a17">
+    <meta name="theme-color" content="#f7f7f7">
     <meta name="format-detection" content="telephone=no">
 
     <meta property="og:type" content="website">
@@ -49,13 +49,16 @@
 
     <style>
         :root {
-            color-scheme: dark;
-            --bg: #151a17;
-            --bg-deep: #0e1310;
-            --text: #f9f1e4;
-            --muted: #b7b9ae;
-            --acid: #d2fd78;
-            --line: rgba(249, 241, 228, 0.16);
+            color-scheme: light;
+            --bg: #f7f7f7;
+            --surface: #e8f0ea;
+            --text: #09352e;
+            --muted: #536860;
+            --accent: #85c093;
+            --primary: #007f24;
+            --primary-dark: #00651d;
+            --on-primary: #f7f7f7;
+            --line: rgba(9, 53, 46, 0.16);
             --mono: 'IBM Plex Mono', monospace;
             --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
         }
@@ -76,12 +79,12 @@
 
         a { color: inherit; }
         button { font: inherit; }
-        ::selection { background: var(--acid); color: var(--bg-deep); }
+        ::selection { background: var(--accent); color: var(--text); }
 
         a:focus-visible,
         button:focus-visible,
         summary:focus-visible {
-            outline: 2px solid var(--acid);
+            outline: 2px solid var(--primary);
             outline-offset: 5px;
         }
 
@@ -116,7 +119,7 @@
         }
 
         .logo span {
-            color: var(--acid);
+            color: var(--primary);
             font-family: var(--mono);
             font-size: 0.62rem;
             font-weight: 400;
@@ -137,7 +140,7 @@
         }
 
         .nav-links a:hover,
-        .text-link:hover { color: var(--acid); }
+        .text-link:hover { color: var(--primary); }
 
         .nav-cta {
             min-height: 44px;
@@ -153,7 +156,7 @@
             transition: border-color 180ms ease, color 180ms ease;
         }
 
-        .nav-cta:hover { border-color: var(--acid); color: var(--acid); }
+        .nav-cta:hover { border-color: var(--primary); color: var(--primary); }
 
         .hero {
             position: relative;
@@ -175,7 +178,7 @@
             align-items: center;
             gap: 10px;
             margin: 0 0 28px;
-            color: var(--acid);
+            color: var(--primary);
             font-family: var(--mono);
             font-size: 0.72rem;
             letter-spacing: 0.09em;
@@ -186,8 +189,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--acid);
-            box-shadow: 0 0 0 5px rgba(210, 253, 120, 0.1);
+            background: var(--primary);
+            box-shadow: 0 0 0 5px rgba(0, 127, 36, 0.1);
         }
 
         .hero h1 {
@@ -199,7 +202,7 @@
             line-height: 1.03;
         }
 
-        .hero h1 span { color: var(--acid); }
+        .hero h1 span { color: var(--primary); }
 
         .hero-intro {
             max-width: 580px;
@@ -218,17 +221,17 @@
             justify-content: center;
             gap: 28px;
             padding: 0 25px;
-            border: 1px solid var(--acid);
+            border: 1px solid var(--primary);
             border-radius: 999px;
-            background: var(--acid);
-            color: var(--bg-deep);
+            background: var(--primary);
+            color: var(--on-primary);
             font-size: 0.92rem;
             font-weight: 700;
             text-decoration: none;
             transition: background 180ms ease, color 180ms ease, transform 180ms ease;
         }
 
-        .button:hover { background: transparent; color: var(--acid); transform: translateY(-2px); }
+        .button:hover { background: var(--primary-dark); color: var(--on-primary); transform: translateY(-2px); }
         .button svg { width: 18px; height: 18px; transition: transform 180ms ease; }
         .button:hover svg { transform: translateX(4px); }
 
@@ -243,12 +246,12 @@
 
         .network { display: block; width: 100%; height: auto; overflow: visible; }
         .network-grid { color: var(--text); opacity: 0.075; }
-        .network-line { stroke: var(--acid); stroke-width: 1; opacity: 0.25; }
-        .network-ring { fill: rgba(210, 253, 120, 0.035); stroke: var(--acid); stroke-width: 1; }
-        .network-node { fill: var(--bg); stroke: var(--acid); stroke-width: 1.2; }
-        .network-signal { fill: var(--acid); }
+        .network-line { stroke: var(--primary); stroke-width: 1; opacity: 0.25; }
+        .network-ring { fill: rgba(0, 127, 36, 0.05); stroke: var(--primary); stroke-width: 1; }
+        .network-node { fill: var(--bg); stroke: var(--primary); stroke-width: 1.2; }
+        .network-signal { fill: var(--primary); }
         .network-label { fill: var(--text); font-family: var(--mono); font-size: 13px; }
-        .network-center { fill: var(--acid); font-family: var(--sans); font-size: 42px; font-weight: 700; letter-spacing: -2px; }
+        .network-center { fill: var(--primary); font-family: var(--sans); font-size: 42px; font-weight: 700; letter-spacing: -2px; }
         .network-caption { fill: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 1px; }
         .signal { animation: signal 2.8s ease-in-out infinite; }
         .signal-delay { animation-delay: 1.4s; }
@@ -315,15 +318,15 @@
             border-top: 1px solid var(--line);
         }
 
-        .service-index { color: var(--acid); font-family: var(--mono); font-size: 0.7rem; }
+        .service-index { color: var(--primary); font-family: var(--mono); font-size: 0.7rem; }
         .service-name { font-size: 1.16rem; font-weight: 600; }
         .service-meta { color: var(--muted); font-family: var(--mono); font-size: 0.68rem; }
 
-        .process { background: var(--acid); color: var(--bg-deep); }
+        .process { background: var(--accent); color: var(--text); }
 
         .process-inner { max-width: 1440px; margin: 0 auto; padding: 100px 42px 108px; }
 
-        .process .kicker { color: var(--bg-deep); }
+        .process .kicker { color: var(--text); }
         .process-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 56px; }
         .process-head p:last-child { max-width: 360px; margin: 0; font-size: 0.95rem; line-height: 1.75; }
 
@@ -376,12 +379,12 @@
         }
 
         .faq-list summary::-webkit-details-marker { display: none; }
-        .faq-list summary::after { content: '+'; color: var(--acid); font-family: var(--mono); font-size: 1.4rem; transition: transform 180ms ease; }
+        .faq-list summary::after { content: '+'; color: var(--primary); font-family: var(--mono); font-size: 1.4rem; transition: transform 180ms ease; }
         .faq-list details[open] summary::after { transform: rotate(45deg); }
         .faq-answer { max-width: 68ch; padding: 0 40px 28px 0; color: var(--muted); line-height: 1.8; }
         .faq-answer p { margin: 0; }
 
-        .final { border-top: 1px solid var(--line); background: var(--bg-deep); }
+        .final { border-top: 1px solid var(--line); background: var(--surface); }
 
         .final-inner {
             max-width: 1440px;
@@ -394,7 +397,7 @@
         }
 
         .final h2 { grid-column: 1 / 4; margin: 0; font-size: clamp(3.2rem, 7vw, 7rem); font-weight: 600; letter-spacing: -0.075em; line-height: 1.02; }
-        .final h2 span { color: var(--acid); }
+        .final h2 span { color: var(--primary); }
         .final-action { grid-column: 4 / -1; padding-bottom: 10px; }
         .final-action p { max-width: 350px; margin: 0 0 26px; color: var(--muted); }
 
@@ -422,7 +425,7 @@
             transition: color 180ms ease;
         }
 
-        .footer-links button:hover { color: var(--acid); }
+        .footer-links button:hover { color: var(--primary); }
         .copyright { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 0.68rem; }
 
         @media (max-width: 960px) {
