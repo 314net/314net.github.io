@@ -3,641 +3,701 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="314net是专注海外AI服务的实测导航站，精选2026年优质ChatGPT代充与AI大模型API中转平台，含各平台的真实体验、对比与最新优惠码。">
-    <meta name="keywords" content="ChatGPT代充,Claude订阅,AI代充平台,API中转,海外AI软件">
+    <meta name="description" content="314NET 提供 ChatGPT、Gemini、Claude 等海外 AI 订阅充值入口，支持支付宝付款、自动发货与客服售后。">
+    <meta name="keywords" content="ChatGPT充值,Claude订阅,Gemini充值,AI订阅充值,海外AI服务">
     <meta name="author" content="314net">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#151a17">
+    <meta name="format-detection" content="telephone=no">
 
-    <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://314net.github.io">
-    <meta property="og:title" content="一站式AI订阅与服务平台">
-    <meta property="og:description" content="经过实测筛选的海外AI服务导航：ChatGPT/Claude代充与AI大模型API中转，附各平台真实优缺点与优惠码">
-    <meta property="og:image" content="https://314net.github.io/og-image.jpg">
+    <meta property="og:title" content="314NET｜海外 AI 订阅充值">
+    <meta property="og:description" content="一个入口充值 ChatGPT、Gemini、Claude，支持支付宝与自动发货。">
     <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="314NET｜海外 AI 订阅充值">
+    <meta name="twitter:description" content="简单、清晰的海外 AI 订阅充值服务。">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="一站式AI订阅与服务平台">
-    <meta name="twitter:description" content="实测整理ChatGPT代充、AI大模型API中转等海外AI服务，标注各平台优缺点，帮你避坑省钱">
-
-    <title>一站式AI订阅与服务平台</title>
+    <title>314NET｜ChatGPT、Gemini、Claude 订阅充值</title>
     <link rel="icon" href="data:,">
-
     <link rel="canonical" href="https://314net.github.io">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --primary-bg: #0a0a0f;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --accent-blue: #3b82f6;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
-            --border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--primary-bg);
-            color: var(--text-primary);
-            line-height: 1.5;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
-                        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 40%);
-            animation: rotate 30s linear infinite;
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Grid Pattern Overlay */
-        .grid-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Header */
-        header {
-            padding: 1.2rem 5%;
-            position: relative;
-            z-index: 10;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 25%, #ec4899 50%, #f59e0b 75%, #10b981 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% auto;
-            text-decoration: none;
-            letter-spacing: -0.5px;
-            line-height: 1.6rem;
-            animation: gradientShift 5s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* 平台甄选徽章 - 圆润字体+彩虹渐变 */
-        .badge {
-            font-family: 'Nunito', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #ef4444 0%, #f97316 14%, #eab308 28%, #22c55e 42%, #06b6d4 56%, #3b82f6 70%, #8b5cf6 84%, #ec4899 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% auto;
-            letter-spacing: 0.5px;
-            line-height: 1.4rem;
-            animation: gradientShift 5s ease infinite;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 2.5rem 5% 1.75rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 0.8rem;
-            background: linear-gradient(135deg, #fff 0%, #c7c7c7 50%, #fff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero p {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            max-width: 500px;
-            margin: 0 auto;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Products Grid */
-        .products-section {
-            padding: 0.1rem 5% 0;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-            align-items: stretch;
-        }
-
-        /* Product Card - Compact Layout with aligned bottom */
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.25rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-        }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-icon::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: inherit;
-            opacity: 0.2;
-            filter: blur(15px);
-        }
-
-        /* 彩虹色顺序: 红橙黄绿青蓝紫 */
-        /* 1. 红色 - 代充商城 */
-        .card-red .card-icon {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        }
-        .card-red .tag {
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-        }
-        .card-red .cta-button {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
-        }
-
-        /* 2. 橙色 - HUTAO Card */
-        .card-orange .card-icon {
-            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        }
-        .card-orange .tag {
-            background: rgba(249, 115, 22, 0.15);
-            color: #fb923c;
-        }
-        .card-orange .cta-button {
-            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
-        }
-
-        .card-title-row {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-
-        .card-title-row h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin: 0;
-        }
-
-        .tag {
-            font-size: 0.7rem;
-            padding: 0.15rem 0.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .product-description {
-            color: var(--text-secondary);
-            margin-bottom: 0.75rem;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            flex-grow: 1;
-        }
-
-        .features-list {
-            list-style: none;
-            margin-bottom: 1rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.4rem 0.6rem;
-        }
-
-        .features-list li {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-
-        .features-list li::before {
-            content: '✓';
-            width: 16px;
-            height: 16px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.65rem;
-            color: var(--text-primary);
-            flex-shrink: 0;
-        }
-
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            width: 100%;
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            margin-top: auto;
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .cta-button:hover::before {
-            left: 100%;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        .cta-button svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.3s ease;
-        }
-
-        .cta-button:hover svg {
-            transform: translateX(3px);
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 1.5rem 5%;
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
-            cursor: pointer;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .copyright {
-            font-size: 0.8rem;
-            opacity: 0.7;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 1.6rem;
-            }
-
-            .hero {
-                padding: 1.2rem 5% 1.8rem;
-            }
-        }
-
-        /* Loading Animation */
-        .fade-in {
-            animation: fadeIn 0.6s ease-out forwards;
-            opacity: 0;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.15s; }
-        .delay-3 { animation-delay: 0.2s; }
-    </style>
-
-    <!-- 额外的SEO优化标签 -->
-    <meta name="theme-color" content="#0a0a0f">
-    <meta name="msapplication-TileColor" content="#0a0a0f">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- 组织信息结构化数据 -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "314net",
         "url": "https://314net.github.io",
-        "logo": "https://314net.github.io/logo.png",
-        "sameAs": [
-            "https://github.com/314net"
-        ],
-        "description": "海外AI代充与API中转服务的实测导航站，提供平台对比、优缺点标注与优惠码信息"
+        "sameAs": ["https://github.com/314net"],
+        "description": "海外 AI 订阅充值服务导航，提供 ChatGPT、Gemini、Claude 充值入口。"
     }
     </script>
-
-    <!-- 网站信息结构化数据 -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "314net",
         "url": "https://314net.github.io",
-        "description": "海外AI代充与API中转服务的实测导航站，标注各平台真实优缺点与最新优惠码",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://314net.github.io/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-        }
+        "description": "海外 AI 订阅充值入口，支持支付宝付款与自动发货。"
     }
     </script>
 
-    <!-- 收录平台列表结构化数据 -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "代充商城",
-                "url": "https://catfk.com/shop/TBCAHGRW",
-                "description": "一站式海外AI账号代充平台，支付宝付款自动发货"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "HUTAO Card",
-                "url": "https://hutaocards.com/login?code=bnnhhd",
-                "description": "海外虚拟信用卡平台，支持AI订阅与海外服务支付"
-            }
-        ]
-    }
-    </script>
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #151a17;
+            --bg-deep: #0e1310;
+            --text: #f9f1e4;
+            --muted: #b7b9ae;
+            --acid: #d2fd78;
+            --line: rgba(249, 241, 228, 0.16);
+            --mono: 'IBM Plex Mono', monospace;
+            --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+        button { font: inherit; }
+        ::selection { background: var(--acid); color: var(--bg-deep); }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--acid);
+            outline-offset: 5px;
+        }
+
+        .site-header {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: 1440px;
+            height: 84px;
+            margin: 0 auto;
+            padding: 0 42px;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            color: var(--text);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--acid);
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-links { display: flex; gap: 28px; margin-left: auto; }
+
+        .nav-links a,
+        .text-link {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            color: var(--muted);
+            font-size: 0.87rem;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        .nav-links a:hover,
+        .text-link:hover { color: var(--acid); }
+
+        .nav-cta {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 19px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: border-color 180ms ease, color 180ms ease;
+        }
+
+        .nav-cta:hover { border-color: var(--acid); color: var(--acid); }
+
+        .hero {
+            position: relative;
+            max-width: 1440px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 150px 42px 0;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-rows: 1fr auto;
+            gap: 36px 24px;
+            align-items: center;
+        }
+
+        .hero-copy { grid-column: 1 / 4; z-index: 2; padding-bottom: 58px; }
+
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 28px;
+            color: var(--acid);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--acid);
+            box-shadow: 0 0 0 5px rgba(210, 253, 120, 0.1);
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin: 0;
+            font-size: clamp(4.2rem, 8.5vw, 8.4rem);
+            font-weight: 600;
+            letter-spacing: -0.075em;
+            line-height: 1.03;
+        }
+
+        .hero h1 span { color: var(--acid); }
+
+        .hero-intro {
+            max-width: 580px;
+            margin: 34px 0 0;
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 26px; margin-top: 34px; }
+
+        .button {
+            min-height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            padding: 0 25px;
+            border: 1px solid var(--acid);
+            border-radius: 999px;
+            background: var(--acid);
+            color: var(--bg-deep);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+        }
+
+        .button:hover { background: transparent; color: var(--acid); transform: translateY(-2px); }
+        .button svg { width: 18px; height: 18px; transition: transform 180ms ease; }
+        .button:hover svg { transform: translateX(4px); }
+
+        .hero-visual {
+            grid-column: 4 / -1;
+            position: relative;
+            z-index: 1;
+            width: min(100%, 620px);
+            justify-self: end;
+            color: var(--text);
+        }
+
+        .network { display: block; width: 100%; height: auto; overflow: visible; }
+        .network-grid { color: var(--text); opacity: 0.075; }
+        .network-line { stroke: var(--acid); stroke-width: 1; opacity: 0.25; }
+        .network-ring { fill: rgba(210, 253, 120, 0.035); stroke: var(--acid); stroke-width: 1; }
+        .network-node { fill: var(--bg); stroke: var(--acid); stroke-width: 1.2; }
+        .network-signal { fill: var(--acid); }
+        .network-label { fill: var(--text); font-family: var(--mono); font-size: 13px; }
+        .network-center { fill: var(--acid); font-family: var(--sans); font-size: 42px; font-weight: 700; letter-spacing: -2px; }
+        .network-caption { fill: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 1px; }
+        .signal { animation: signal 2.8s ease-in-out infinite; }
+        .signal-delay { animation-delay: 1.4s; }
+
+        @keyframes signal {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 1; }
+        }
+
+        .hero-bottom {
+            grid-column: 1 / -1;
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.07em;
+        }
+
+        .hero-bottom p { margin: 0; }
+        .hero-bottom strong { color: var(--text); font-weight: 400; }
+
+        .services {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 128px 42px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 48px 24px;
+        }
+
+        .services-heading { grid-column: 1 / 3; }
+
+        .section-title {
+            margin: 0;
+            font-size: clamp(2.8rem, 5.5vw, 5.6rem);
+            font-weight: 600;
+            letter-spacing: -0.065em;
+            line-height: 1.08;
+        }
+
+        .services-detail { grid-column: 3 / -1; padding-top: 48px; }
+
+        .lead {
+            max-width: 660px;
+            margin: 0 0 46px;
+            color: var(--muted);
+            font-size: 1.04rem;
+            line-height: 1.85;
+        }
+
+        .service-list { margin: 0 0 40px; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+
+        .service-item {
+            min-height: 82px;
+            display: grid;
+            grid-template-columns: 48px 1fr auto;
+            align-items: center;
+            gap: 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        .service-index { color: var(--acid); font-family: var(--mono); font-size: 0.7rem; }
+        .service-name { font-size: 1.16rem; font-weight: 600; }
+        .service-meta { color: var(--muted); font-family: var(--mono); font-size: 0.68rem; }
+
+        .process { background: var(--acid); color: var(--bg-deep); }
+
+        .process-inner { max-width: 1440px; margin: 0 auto; padding: 100px 42px 108px; }
+
+        .process .kicker { color: var(--bg-deep); }
+        .process-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 56px; }
+        .process-head p:last-child { max-width: 360px; margin: 0; font-size: 0.95rem; line-height: 1.75; }
+
+        .process-grid {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 32px;
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .process-grid li { padding-top: 24px; border-top: 1px solid rgba(14, 19, 16, 0.35); counter-increment: steps; }
+
+        .process-grid li::before {
+            content: '0' counter(steps);
+            display: block;
+            margin-bottom: 48px;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+        }
+
+        .process-grid h3 { margin: 0 0 10px; font-size: 1.3rem; letter-spacing: -0.025em; }
+        .process-grid p { max-width: 36ch; margin: 0; line-height: 1.75; }
+
+        .faq-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 120px 42px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 48px 24px;
+        }
+
+        .faq-heading { grid-column: 1 / 3; }
+        .faq-list { grid-column: 3 / -1; border-bottom: 1px solid var(--line); }
+        .faq-list details { border-top: 1px solid var(--line); }
+
+        .faq-list summary {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            cursor: pointer;
+            font-size: 1.04rem;
+            font-weight: 600;
+            list-style: none;
+        }
+
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after { content: '+'; color: var(--acid); font-family: var(--mono); font-size: 1.4rem; transition: transform 180ms ease; }
+        .faq-list details[open] summary::after { transform: rotate(45deg); }
+        .faq-answer { max-width: 68ch; padding: 0 40px 28px 0; color: var(--muted); line-height: 1.8; }
+        .faq-answer p { margin: 0; }
+
+        .final { border-top: 1px solid var(--line); background: var(--bg-deep); }
+
+        .final-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 96px 42px 104px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 40px 24px;
+            align-items: end;
+        }
+
+        .final h2 { grid-column: 1 / 4; margin: 0; font-size: clamp(3.2rem, 7vw, 7rem); font-weight: 600; letter-spacing: -0.075em; line-height: 1.02; }
+        .final h2 span { color: var(--acid); }
+        .final-action { grid-column: 4 / -1; padding-bottom: 10px; }
+        .final-action p { max-width: 350px; margin: 0 0 26px; color: var(--muted); }
+
+        .footer-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 26px 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+        .footer-links button {
+            min-height: 44px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: color 180ms ease;
+        }
+
+        .footer-links button:hover { color: var(--acid); }
+        .copyright { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 0.68rem; }
+
+        @media (max-width: 960px) {
+            .nav, .hero, .services, .process-inner, .faq-section, .final-inner, .footer-inner { padding-right: 26px; padding-left: 26px; }
+            .hero-copy { grid-column: 1 / 4; }
+            .hero-visual { grid-column: 3 / -1; opacity: 0.55; }
+            .hero-copy { grid-row: 1; }
+            .hero-visual { grid-row: 1; }
+            .services-heading, .faq-heading { grid-column: 1 / 3; }
+            .services-detail, .faq-list { grid-column: 3 / -1; }
+            .process-grid { gap: 22px; }
+        }
+
+        @media (max-width: 700px) {
+            .nav { height: 72px; padding: 0 20px; }
+            .logo span, .nav-links { display: none; }
+            .nav-cta { margin-left: auto; }
+            .hero { min-height: auto; padding: 126px 20px 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+            .hero-copy { padding-bottom: 0; }
+            .hero h1 { font-size: clamp(4rem, 18vw, 6rem); }
+            .hero-intro { margin-top: 28px; font-size: 0.97rem; }
+            .hero-visual { width: min(100%, 420px); margin: 16px auto 0; opacity: 0.8; }
+            .hero-bottom { width: 100%; min-height: 96px; margin-top: 16px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+            .services, .faq-section { display: block; padding: 80px 20px; }
+            .services-detail { padding-top: 42px; }
+            .section-title { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+            .service-item { grid-template-columns: 34px 1fr; gap: 12px; }
+            .service-meta { grid-column: 2; margin-top: -18px; padding-bottom: 14px; }
+            .process-inner { padding: 76px 20px 82px; }
+            .process-head { display: block; margin-bottom: 44px; }
+            .process-head p:last-child { margin-top: 24px; }
+            .process-grid { grid-template-columns: 1fr; gap: 36px; }
+            .process-grid li::before { margin-bottom: 22px; }
+            .process-grid p { max-width: 60ch; }
+            .faq-list { margin-top: 42px; }
+            .final-inner { display: block; padding: 76px 20px 82px; }
+            .final-action { margin-top: 40px; padding-bottom: 0; }
+            .footer-inner { display: block; padding: 22px 20px; }
+            .footer-links { gap: 2px 20px; }
+            .copyright { margin-top: 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    <div class="grid-overlay"></div>
-
-    <header>
-        <nav>
-            <a href="#" class="logo" onclick="event.preventDefault()">314NET</a>
-            <div class="badge">平台甄选</div>
+    <header class="site-header">
+        <nav class="nav" aria-label="主导航">
+            <a class="logo" href="./" aria-label="314NET 首页">314NET <span>AI SERVICE / 2026</span></a>
+            <div class="nav-links">
+                <a href="#service">服务</a>
+                <a href="#process">流程</a>
+                <a href="#faq">问答</a>
+            </div>
+            <a class="nav-cta" href="https://catfk.com/shop/TBCAHGRW" target="_blank" rel="noopener noreferrer">充值商城 <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <h1>一站式AI订阅与服务平台</h1>
-            <p>精心筛选出靠谱稳定的平台</p>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="kicker"><span class="status-dot"></span> AI recharge, made simple</p>
+                <h1 id="hero-title">充值，<br><span>一步到位。</span></h1>
+                <p class="hero-intro">ChatGPT、Gemini、Claude 等海外 AI 订阅充值，一个入口即可完成。支持支付宝付款与自动发货，让充值过程更直接。</p>
+                <div class="hero-actions">
+                    <a class="button" href="https://catfk.com/shop/TBCAHGRW" target="_blank" rel="noopener noreferrer">
+                        立即充值
+                        <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6"/>
+                        </svg>
+                    </a>
+                    <a class="text-link" href="#process">查看充值流程 ↓</a>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <svg class="network" viewBox="0 0 640 640">
+                    <defs>
+                        <pattern id="grid314" width="64" height="64" patternUnits="userSpaceOnUse">
+                            <path d="M64 0H0V64" fill="none" stroke="currentColor" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect class="network-grid" x="40" y="40" width="560" height="560" fill="url(#grid314)"/>
+
+                    <line class="network-line" x1="320" y1="320" x2="142" y2="164"/>
+                    <line class="network-line" x1="320" y1="320" x2="494" y2="146"/>
+                    <line class="network-line" x1="320" y1="320" x2="526" y2="394"/>
+                    <line class="network-line" x1="320" y1="320" x2="396" y2="532"/>
+                    <line class="network-line" x1="320" y1="320" x2="116" y2="448"/>
+                    <line class="network-line" x1="142" y1="164" x2="494" y2="146"/>
+                    <line class="network-line" x1="116" y1="448" x2="396" y2="532"/>
+
+                    <circle class="network-ring" cx="320" cy="320" r="128" stroke-dasharray="4 10"/>
+                    <circle class="network-ring" cx="320" cy="320" r="82"/>
+                    <text class="network-center" x="320" y="334" text-anchor="middle">AI</text>
+                    <text class="network-caption" x="320" y="360" text-anchor="middle">RECHARGE</text>
+
+                    <circle class="network-node" cx="142" cy="164" r="30"/>
+                    <circle class="network-signal signal" cx="142" cy="164" r="5"/>
+                    <text class="network-label" x="142" y="116" text-anchor="middle">ChatGPT</text>
+
+                    <circle class="network-node" cx="494" cy="146" r="23"/>
+                    <circle class="network-signal signal signal-delay" cx="494" cy="146" r="4"/>
+                    <text class="network-label" x="494" y="104" text-anchor="middle">Gemini</text>
+
+                    <circle class="network-node" cx="526" cy="394" r="34"/>
+                    <circle class="network-signal signal" cx="526" cy="394" r="6"/>
+                    <text class="network-label" x="526" y="450" text-anchor="middle">Claude</text>
+
+                    <circle class="network-node" cx="396" cy="532" r="20"/>
+                    <circle class="network-signal signal signal-delay" cx="396" cy="532" r="4"/>
+                    <text class="network-label" x="396" y="576" text-anchor="middle">ALIPAY</text>
+
+                    <circle class="network-node" cx="116" cy="448" r="25"/>
+                    <circle class="network-signal signal" cx="116" cy="448" r="5"/>
+                    <text class="network-label" x="116" y="496" text-anchor="middle">AUTO</text>
+
+                    <circle class="network-signal signal" cx="250" cy="100" r="3"/>
+                    <circle class="network-signal signal signal-delay" cx="570" cy="268" r="3"/>
+                    <circle class="network-signal signal" cx="236" cy="536" r="3"/>
+                    <circle class="network-signal signal signal-delay" cx="82" cy="290" r="3"/>
+                    <circle class="network-signal signal" cx="422" cy="222" r="2.5"/>
+                    <circle class="network-signal signal signal-delay" cx="224" cy="380" r="2.5"/>
+                </svg>
+            </div>
+
+            <div class="hero-bottom">
+                <p><strong>CHATGPT</strong> / GEMINI / CLAUDE</p>
+                <p>支付宝 · 自动发货 · 售后支持</p>
+            </div>
         </section>
 
-        <section class="products-section" id="tools">
-            <div class="products-grid">
+        <section class="services" id="service" aria-labelledby="service-title">
+            <div class="services-heading">
+                <p class="kicker">Selected service / 01</p>
+                <h2 class="section-title" id="service-title">一个入口，<br>连接主流 AI。</h2>
+            </div>
+            <div class="services-detail">
+                <p class="lead">充值商城面向大陆用户提供海外 AI 订阅充值服务。无需复杂操作，选择所需服务与套餐后，即可使用支付宝完成付款，并按照商城提示查收发货或到账信息。</p>
+                <ul class="service-list">
+                    <li class="service-item">
+                        <span class="service-index">01</span>
+                        <span class="service-name">ChatGPT</span>
+                        <span class="service-meta">SUBSCRIPTION RECHARGE</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-index">02</span>
+                        <span class="service-name">Gemini</span>
+                        <span class="service-meta">SUBSCRIPTION RECHARGE</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-index">03</span>
+                        <span class="service-name">Claude</span>
+                        <span class="service-meta">SUBSCRIPTION RECHARGE</span>
+                    </li>
+                </ul>
+                <a class="button" href="https://catfk.com/shop/TBCAHGRW" target="_blank" rel="noopener noreferrer">
+                    进入充值商城
+                    <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
 
-                <!-- 1. 充值商城 - red -->
-                <article class="product-card card-red fade-in delay-1">
-                    <div class="card-header">
-                        <div class="card-icon">🏪</div>
-                        <div class="card-title-row">
-                            <h3>充值商城</h3>
-                            <span class="tag">GPT官方直充</span>
-                        </div>
+        <section class="process" id="process" aria-labelledby="process-title">
+            <div class="process-inner">
+                <div class="process-head">
+                    <div>
+                        <p class="kicker">Simple process / 02</p>
+                        <h2 class="section-title" id="process-title">三步，完成充值。</h2>
                     </div>
-                    <p class="product-description">
-                        专为大陆用户提供ChatGPT、Gemini、Claude等海外AI充值订阅的平台，支持支付宝，自动发货，简单快捷有保障。
-                    </p>
-                    <ul class="features-list">
-                        <li>GPT/Claude</li>
-                        <li>支持支付宝</li>
-                        <li>自动快速到账</li>
-                        <li>售后保障</li>
-                    </ul>
-                    <a href="https://catfk.com/shop/TBCAHGRW" target="_blank" rel="noopener noreferrer" class="cta-button">
-                        立即充值
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    <p>具体套餐、价格、发货与到账说明，以充值商城的商品页面为准。</p>
+                </div>
+                <ol class="process-grid">
+                    <li>
+                        <h3>打开商城</h3>
+                        <p>点击“立即充值”，在新窗口进入充值商城。</p>
+                    </li>
+                    <li>
+                        <h3>选择套餐</h3>
+                        <p>选择对应的 AI 服务与套餐，仔细阅读商品使用说明。</p>
+                    </li>
+                    <li>
+                        <h3>付款查收</h3>
+                        <p>使用支付宝付款，按照页面提示查收发货或到账信息。</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="faq-heading">
+                <p class="kicker">Need to know / 03</p>
+                <h2 class="section-title" id="faq-title">充值之前，<br>常见问题。</h2>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>支持哪些 AI 服务？</summary>
+                    <div class="faq-answer"><p>目前主要提供 ChatGPT、Gemini、Claude 等海外 AI 订阅充值入口，实际可购买的服务与套餐以商城页面为准。</p></div>
+                </details>
+                <details>
+                    <summary>可以使用支付宝付款吗？</summary>
+                    <div class="faq-answer"><p>可以。商城支持支付宝付款，付款后请根据商品页面提示查收自动发货或到账信息。</p></div>
+                </details>
+                <details>
+                    <summary>充值后没有到账怎么办？</summary>
+                    <div class="faq-answer"><p>请先核对订单状态与商品说明。若平台官方客服未能解决售后问题，可通过页脚“本站客服”复制联系方式并反馈。</p></div>
+                </details>
+            </div>
+        </section>
+
+        <section class="final" aria-labelledby="final-title">
+            <div class="final-inner">
+                <h2 id="final-title">现在，<br>开始充值<span>。</span></h2>
+                <div class="final-action">
+                    <p>选择需要的 AI 服务，按商城提示完成付款与查收。</p>
+                    <a class="button" href="https://catfk.com/shop/TBCAHGRW" target="_blank" rel="noopener noreferrer">
+                        前往充值商城
+                        <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6"/>
                         </svg>
                     </a>
-                </article>
-
-                <!-- 2. HutaoCard - orange -->
-                <article class="product-card card-orange fade-in delay-2">
-                    <div class="card-header">
-                        <div class="card-icon">💳</div>
-                        <div class="card-title-row">
-                            <h3>HutaoCard</h3>
-                            <span class="tag">AI订阅卡</span>
-                        </div>
-                    </div>
-                    <p class="product-description">
-                        海外虚拟信用卡平台，快速开卡，可用于ChatGPT、Gemini、Muse等AI的充值订阅服务（若打不开请开魔法，开卡前先咨询好官方客服）。
-                    </p>
-                    <ul class="features-list">
-                        <li>Visa/Master</li>
-                        <li>AI订阅支付</li>
-                        <li>支付宝充值</li>
-                        <li>极速开卡</li>
-                    </ul>
-                    <a href="https://hutaocards.com/login?code=bnnhhd" target="_blank" rel="noopener noreferrer" class="cta-button">
-                        立即开卡
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </a>
-                </article>
-</div>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a onclick="alert('用户您好，如果您在本网站上的某个平台购买产品后出现了售后问题，通过其官方客服没能得到解决，请联系本站客服');">投诉反馈</a>
-                <a onclick="navigator.clipboard.writeText('3930323142').then(() => { alert('已复制到剪贴板，qq：3930323142；微信：YCHR365售前/售后/投诉'); }).catch(() => { prompt('请手动复制', '添加qq：3930323142'); });" title="点击复制QQ号">本站客服</a>
-                <a onclick="navigator.clipboard.writeText('https://314net.github.io').then(() => { alert('已复制到剪贴板，请把本网站添加到浏览器的收藏夹或书签中'); }).catch(() => { prompt('请手动复制', 'https://314net.github.io'); });">收藏本站</a>
-                <a onclick="navigator.clipboard.writeText('3930323142').then(() => { alert('已复制到剪贴板，商务合作请联系：qq 3930323142；微信 YCHR365'); }).catch(() => { prompt('请手动复制', '商务合作联系qq：3930323142'); });">商务合作</a>
+        <div class="footer-inner">
+            <div class="footer-links" aria-label="联系与网站操作">
+                <button type="button" data-action="feedback">投诉反馈</button>
+                <button type="button" data-action="contact">本站客服</button>
+                <button type="button" data-action="bookmark">收藏本站</button>
+                <button type="button" data-action="business">商务合作</button>
             </div>
-            <p class="copyright">&copy; 2026 314net. All rights reserved.</p>
+            <p class="copyright">© 2026 314NET. ALL RIGHTS RESERVED.</p>
         </div>
     </footer>
 
     <script>
-        // Header scroll effect
-        const header = document.querySelector('header');
+        function copyWithFallback(text, successMessage) {
+            const showFallback = () => window.prompt('请手动复制', text);
 
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 50) {
-                header.style.background = 'rgba(10, 10, 15, 0.9)';
-                header.style.backdropFilter = 'blur(20px)';
-            } else {
-                header.style.background = 'transparent';
-                header.style.backdropFilter = 'none';
+            if (!navigator.clipboard || !window.isSecureContext) {
+                showFallback();
+                return;
             }
-        }, { passive: true });
+
+            navigator.clipboard.writeText(text)
+                .then(() => window.alert(successMessage))
+                .catch(showFallback);
+        }
+
+        const actions = {
+            feedback() {
+                window.alert('如果您购买产品后遇到售后问题，且平台官方客服未能解决，请联系本站客服反馈。');
+            },
+            contact() {
+                copyWithFallback('QQ：3930323142；微信：YCHR365', '已复制客服联系方式：QQ 3930323142；微信 YCHR365');
+            },
+            bookmark() {
+                copyWithFallback('https://314net.github.io', '网址已复制，请把本网站添加到浏览器收藏夹或书签中。');
+            },
+            business() {
+                copyWithFallback('QQ：3930323142；微信：YCHR365', '已复制商务合作联系方式：QQ 3930323142；微信 YCHR365');
+            }
+        };
+
+        document.querySelectorAll('[data-action]').forEach(button => {
+            button.addEventListener('click', () => actions[button.dataset.action]?.());
+        });
     </script>
 </body>
 </html>
