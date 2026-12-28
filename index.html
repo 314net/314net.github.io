@@ -320,9 +320,9 @@
         .site-footer { background: var(--navy); color: var(--white); }
         .footer-inner { max-width: 1440px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
         .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 24px; }
-        .footer-links button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: #d0d0e0; font-size: 0.82rem; text-decoration: none; cursor: pointer; transition: color 180ms ease; }
+        .footer-links button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: #d0d0e0; font-size: 0.82rem; line-height: 1; text-decoration: none; cursor: pointer; transition: color 180ms ease; }
         .footer-links button:hover { color: var(--yellow); }
-        .copyright { margin: 0; color: #d0d0e0; font-family: var(--mono); font-size: 0.68rem; }
+        .copyright { margin: 0; color: #d0d0e0; font-family: var(--mono); font-size: 0.82rem; line-height: 1; white-space: nowrap; }
 
         @media (max-width: 900px) {
             .nav, .hero, .strip-inner, .section, .final-inner, .footer-inner { padding-right: 26px; padding-left: 26px; }
@@ -354,9 +354,11 @@
             .process-step p { max-width: 60ch; }
             .final-inner { display: block; padding: 70px 20px 78px; }
             .final-action { margin-top: 34px; }
-            .footer-inner { display: block; padding: 22px 20px; }
-            .footer-links { gap: 2px 20px; }
-            .copyright { margin-top: 14px; }
+            .footer-inner { padding: 18px 12px; gap: 8px; }
+            .footer-links { flex-shrink: 0; flex-wrap: nowrap; gap: 8px; }
+            .footer-links button,
+            .copyright { font-size: clamp(0.6rem, 2.6vw, 0.82rem); line-height: 1; }
+            .copyright { margin-top: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -532,12 +534,11 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
+            <p class="copyright">© 2026 314NET. ALL RIGHTS RESERVED.</p>
             <div class="footer-links" aria-label="联系与网站操作">
-                <button type="button" data-action="feedback">投诉反馈</button>
                 <button type="button" data-action="contact">本站客服</button>
                 <button type="button" data-action="bookmark">收藏本站</button>
             </div>
-            <p class="copyright">© 2026 314NET. ALL RIGHTS RESERVED.</p>
         </div>
     </footer>
 
@@ -556,9 +557,6 @@
         }
 
         const actions = {
-            feedback() {
-                window.alert('用户您好，如果您在本网站上的某个平台购买产品后出现了售后问题，通过其官方客服没能得到解决，请联系本站客服。');
-            },
             contact() {
                 copyWithFallback('QQ：3930323142；微信：YCHR365', '已复制客服联系方式：QQ 3930323142；微信 YCHR365');
             },
